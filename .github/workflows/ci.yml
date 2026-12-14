@@ -1,0 +1,13 @@
+name: Python CI Pipeline
+on: [push, pull_request]
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: pip install pytest ruff bandit
+      - run: ruff check .
+      - run: python lab_assign03_demo.py --no-pause
